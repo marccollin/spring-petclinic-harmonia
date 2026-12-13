@@ -1,0 +1,30 @@
+<comp:page-layout menu="owners">
+  <h2>#{owners}</h2>
+
+  <table id="owners" class="table table-striped">
+    <thead>
+      <tr>
+        <th style="width: 150px;">#{name}</th>
+        <th style="width: 200px;">#{address}</th>
+        <th>#{city}</th>
+        <th style="width: 120px">#{telephone}</th>
+        <th>#{pets}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr comp:each="owner : ${listOwners}">
+        <td>
+          <a comp:attr-href="${'/owners/' + owner.id}" comp:text="${owner.firstName + ' ' + owner.lastName}"></a>
+        </td>
+        <td comp:text="${owner.address}"></td>
+        <td comp:text="${owner.city}"></td>
+        <td comp:text="${owner.telephone}"></td>
+        <td>
+          <span comp:each="pet,state : ${owner.pets}" comp:text="${pet.name + (state.last ? '' : ', ')}"></span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <comp:pagination basePath="/owners?page=" currentPage="${currentPage}" totalPages="${totalPages}"
+    pages="${pages}"></comp:pagination>
+</comp:page-layout>

@@ -1,0 +1,31 @@
+<comp:page-layout menu="owners">
+  <h2>
+    <span comp:if="${pet.id == null}">#{new}</span>
+    <span>#{pet}</span>
+  </h2>
+  <form class="form-horizontal" method="post">
+    <input type="hidden" name="id" comp:attr-value="${pet.id}" />
+    <div class="form-group has-feedback">
+      <div class="form-group">
+        <label class="col-sm-2 control-label">#{owner}</label>
+        <div class="col-sm-10">
+          <span comp:text="${owner.firstName + ' ' + owner.lastName}"></span>
+        </div>
+      </div>
+      <comp:input-field label="#{name}" name="name" type="text" value="${pet.name}"
+        problems="${errors.of('name')}"></comp:input-field>
+      <comp:input-field label="#{birthDate}" name="birthDate" type="date" value="${pet.birthDate}"
+        problems="${errors.of('birthDate')}"></comp:input-field>
+      <comp:select-field label="#{type}" name="type" options="${types}"
+        selected="${pet.type != null ? pet.type.name : ''}" problems="${errors.of('type')}"></comp:select-field>
+    </div>
+    <div class="form-group">
+      <div class="col-sm-offset-2 col-sm-10">
+        <button class="btn btn-primary" type="submit">
+          <span comp:if="${pet.id == null}">#{addNewPet}</span>
+          <span comp:if="${pet.id != null}">#{editPet}</span>
+        </button>
+      </div>
+    </div>
+  </form>
+</comp:page-layout>

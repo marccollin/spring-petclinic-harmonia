@@ -1,0 +1,53 @@
+<comp:page-layout menu="owners">
+  <h2>
+    <span comp:if="${visit.id == null}">#{new}</span>
+    Visit
+  </h2>
+
+  <b>#{pet}</b>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>#{name}</th>
+        <th>#{birthDate}</th>
+        <th>#{type}</th>
+        <th>#{owner}</th>
+      </tr>
+    </thead>
+    <tr>
+      <td comp:text="${pet.name}"></td>
+      <td comp:text="${pet.birthDate}"></td>
+      <td comp:text="${pet.type}"></td>
+      <td comp:text="${owner.firstName + ' ' + owner.lastName}"></td>
+    </tr>
+  </table>
+
+  <form class="form-horizontal" method="post">
+    <div class="form-group has-feedback">
+      <comp:input-field label="#{date}" name="date" type="date" value="${visit.date}"
+        problems="${errors.of('date')}" min="${minVisitDate}"></comp:input-field>
+      <comp:input-field label="#{description}" name="description" type="text" value="${visit.description}"
+        problems="${errors.of('description')}"></comp:input-field>
+    </div>
+
+    <div class="form-group">
+      <div class="col-sm-offset-2 col-sm-10">
+        <input type="hidden" name="petId" comp:attr-value="${pet.id}" />
+        <button class="btn btn-primary" type="submit">#{addVisit}</button>
+      </div>
+    </div>
+  </form>
+
+  <br />
+  <b>#{previousVisits}</b>
+  <table class="table table-striped">
+    <tr>
+      <th>#{date}</th>
+      <th>#{description}</th>
+    </tr>
+    <tr comp:each="previous : ${pet.visits}" comp:if="${previous.id != null}">
+      <td comp:text="${previous.date}"></td>
+      <td comp:text="${previous.description}"></td>
+    </tr>
+  </table>
+</comp:page-layout>

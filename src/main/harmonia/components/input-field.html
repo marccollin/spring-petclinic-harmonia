@@ -1,0 +1,14 @@
+<div class="form-group" comp:class-has-error="${problems.size() > 0}">
+  <label comp:attr-for="${name}" class="col-sm-2 control-label" comp:text="${label}">Label</label>
+  <div class="col-sm-10">
+    <div comp:switch="${type}">
+      <input comp:case="${'text'}" class="form-control" type="text" comp:attr-id="${name}" comp:attr-name="${name}"
+        comp:attr-value="${value}" />
+      <input comp:case="${'date'}" class="form-control" type="date" comp:attr-id="${name}" comp:attr-name="${name}"
+        comp:attr-value="${value}" comp:attr-min="${min}" />
+    </div>
+    <span comp:if="${problems.size() == 0}" class="fa fa-ok form-control-feedback" aria-hidden="true"></span>
+    <span comp:if="${problems.size() > 0}" class="fa fa-remove form-control-feedback" aria-hidden="true"></span>
+    <span comp:each="problem : ${problems}" class="help-inline" comp:text="${problem}">Error</span>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<comp:page-layout menu="owners">
+  <h2>#{owner}</h2>
+  <form class="form-horizontal" id="add-owner-form" method="post">
+    <div class="form-group has-feedback">
+      <comp:input-field label="#{firstName}" name="firstName" type="text" value="${owner.firstName}"
+        problems="${errors.of('firstName')}"></comp:input-field>
+      <comp:input-field label="#{lastName}" name="lastName" type="text" value="${owner.lastName}"
+        problems="${errors.of('lastName')}"></comp:input-field>
+      <comp:input-field label="#{address}" name="address" type="text" value="${owner.address}"
+        problems="${errors.of('address')}"></comp:input-field>
+      <comp:input-field label="#{city}" name="city" type="text" value="${owner.city}"
+        problems="${errors.of('city')}"></comp:input-field>
+      <comp:input-field label="#{telephone}" name="telephone" type="text" value="${owner.telephone}"
+        problems="${errors.of('telephone')}"></comp:input-field>
+    </div>
+    <div class="form-group">
+      <div class="col-sm-offset-2 col-sm-10">
+        <button class="btn btn-primary" type="submit">
+          <span comp:if="${owner.id == null}">#{addOwner}</span>
+          <span comp:if="${owner.id != null}">#{updateOwner}</span>
+        </button>
+      </div>
+    </div>
+  </form>
+</comp:page-layout>

@@ -1,0 +1,12 @@
+<div class="form-group" comp:class-has-error="${problems.size() > 0}">
+  <label comp:attr-for="${name}" class="col-sm-2 control-label" comp:text="${label}">Label</label>
+  <div class="col-sm-10">
+    <select comp:attr-id="${name}" comp:attr-name="${name}">
+      <option comp:each="option : ${options}" comp:attr-value="${option.name}"
+        comp:attr-selected="${option.name == selected}" comp:text="${option.name}">dog</option>
+    </select>
+    <span comp:if="${problems.size() == 0}" class="fa fa-ok form-control-feedback" aria-hidden="true"></span>
+    <span comp:if="${problems.size() > 0}" class="fa fa-remove form-control-feedback" aria-hidden="true"></span>
+    <span comp:each="problem : ${problems}" class="help-inline" comp:text="${problem}">Error</span>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<comp:page-layout menu="vets">
+  <h2>#{vets}</h2>
+
+  <table id="vets" class="table table-striped">
+    <thead>
+      <tr>
+        <th>#{name}</th>
+        <th>#{specialties}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr comp:each="vet : ${listVets}">
+        <td comp:text="${vet.firstName + ' ' + vet.lastName}"></td>
+        <td>
+          <span comp:each="specialty : ${vet.specialties}" comp:text="${specialty.name + ' '}"></span>
+          <span comp:if="${vet.nrOfSpecialties == 0}">#{none}</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <comp:pagination basePath="/vets.html?page=" currentPage="${currentPage}" totalPages="${totalPages}"
+    pages="${pages}"></comp:pagination>
+</comp:page-layout>

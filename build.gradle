@@ -8,6 +8,7 @@ plugins {
   id 'org.cyclonedx.bom' version '3.6.1'
   id 'io.spring.javaformat' version '0.0.48'
   id "io.spring.nohttp" version "0.0.11"
+  id 'io.github.marccollin.harmonia' version '0.1.0'
 }
 
 gradle.startParameter.excludedTaskNames += [ "checkFormatAot", "checkFormatAotTest" ]
@@ -22,7 +23,18 @@ java {
 }
 
 repositories {
+  // Harmonia 0.1.0 is installed locally until it is available on Maven Central.
+  mavenLocal()
   mavenCentral()
+}
+
+harmonia {
+  moduleId.set('org.springframework.samples:spring-petclinic')
+  templateRoots.set(['src/main/harmonia'])
+}
+
+sourceSets.main {
+  resources.srcDir 'src/main/harmonia'
 }
 
 // Checkstyle 13+ requires JDK 21; v12 is the newest release that supports Java 17.
@@ -33,9 +45,11 @@ ext.webjarsFontawesomeVersion = "4.7.0"
 ext.webjarsBootstrapVersion = "5.3.9"
 
 dependencies {
+  implementation 'io.github.marccollin:harmonia-spring-boot-starter:0.1.0'
+  implementation 'io.github.marccollin:harmonia-api:0.1.0'
+  annotationProcessor 'io.github.marccollin:harmonia-processor:0.1.0'
   implementation 'org.springframework.boot:spring-boot-starter-cache'
   implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-  implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
   implementation 'org.springframework.boot:spring-boot-starter-webmvc'
   implementation 'org.springframework.boot:spring-boot-starter-validation'
   implementation 'javax.cache:cache-api'

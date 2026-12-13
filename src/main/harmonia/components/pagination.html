@@ -1,0 +1,29 @@
+<div comp:if="${totalPages > 1}">
+  <span>#{pages}</span>
+  <span>[</span>
+  <span comp:each="i : ${pages}">
+    <a comp:if="${currentPage != i}" comp:attr-href="${basePath + i}" comp:text="${i}">1</a>
+    <span comp:unless="${currentPage != i}" comp:text="${i}">1</span>
+  </span>
+  <span>]&nbsp;</span>
+  <span>
+    <a comp:if="${currentPage > 1}" comp:attr-href="${basePath + 1}" comp:attr-title="#{first}"
+      class="fa fa-fast-backward"></a>
+    <span comp:unless="${currentPage > 1}" comp:attr-title="#{first}" class="fa fa-fast-backward"></span>
+  </span>
+  <span>
+    <a comp:if="${currentPage > 1}" comp:attr-href="${basePath + (currentPage + -1)}" comp:attr-title="#{previous}"
+      class="fa fa-step-backward"></a>
+    <span comp:unless="${currentPage > 1}" comp:attr-title="#{previous}" class="fa fa-step-backward"></span>
+  </span>
+  <span>
+    <a comp:if="${currentPage < totalPages}" comp:attr-href="${basePath + (currentPage + 1)}"
+      comp:attr-title="#{next}" class="fa fa-step-forward"></a>
+    <span comp:unless="${currentPage < totalPages}" comp:attr-title="#{next}" class="fa fa-step-forward"></span>
+  </span>
+  <span>
+    <a comp:if="${currentPage < totalPages}" comp:attr-href="${basePath + totalPages}" comp:attr-title="#{last}"
+      class="fa fa-fast-forward"></a>
+    <span comp:unless="${currentPage < totalPages}" comp:attr-title="#{last}" class="fa fa-fast-forward"></span>
+  </span>
+</div>

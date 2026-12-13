@@ -1,0 +1,12 @@
+<comp:page-layout menu="error">
+  <img src="/resources/images/pets.png" />
+  <h2>#{somethingHappened}</h2>
+
+  <p comp:switch="${status}">
+    <span comp:case="${404}">#{error.404}</span>
+    <span comp:case="${500}">#{error.500}</span>
+    <span comp:case="*">#{error.general}</span>
+  </p>
+
+  <p comp:text="${message}">Exception message</p>
+</comp:page-layout>

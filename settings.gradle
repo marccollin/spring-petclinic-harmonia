@@ -1,8 +1,7 @@
 pluginManagement {
   repositories {
-    // Harmonia 0.1.0 is installed locally until it is available on Maven Central.
-    mavenLocal()
     gradlePluginPortal()
+    mavenCentral()
   }
 }
 

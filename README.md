@@ -12,7 +12,7 @@ are untouched.
 |---|---|
 | Build | Gradle **and** Maven, both supported by Harmonia `0.2.0` (Gradle plugin `io.github.marccollin.harmonia`, Maven `harmonia-maven-plugin`). The starter, API, annotation processor and plugins come from Maven Central. |
 | Templates | Thymeleaf templates in `src/main/resources/templates` became Harmonia templates in `src/main/harmonia` (`views/` for pages, `components/` for reusable parts). |
-| Components | `page-layout`, `pagination`, `input-field`, `select-field`, `flash-alerts` (Java record in `system/` + HTML template). They replace the Thymeleaf layout and `fragments/*`. |
+| Components | `page-layout`, `pagination`, `input-field`, `select-field`, `flash-alerts`, `data-table` (header slot via `comp:fill`), `detail-row` (Java record in `system/` + HTML template). They replace the Thymeleaf layout and `fragments/*`. |
 | Typed views | Pages that read entity properties declare a record annotated with `@TemplateEntryPoint` (for example `VetListView`, `OwnerFormView`). It is only metadata used to generate accessors. |
 | Form errors | `FormErrors` and `ViewDefaultsInterceptor` expose Bean Validation and `rejectValue` errors to the templates as `errors.has('field')`, `errors.of('field')`. Validation stays server-side, as before. |
 | SPA feel | [htmx](https://htmx.org) 2.0 (one static file, `static/resources/js/htmx.min.js`) with `hx-boost` on `<body>`: links and forms are sent with AJAX and only the page body is swapped, without reloading CSS and scripts. Pages still work without JavaScript. |

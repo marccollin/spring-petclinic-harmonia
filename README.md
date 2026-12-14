@@ -10,7 +10,7 @@ are untouched.
 
 | Area | Change |
 |---|---|
-| Build | Gradle only (the Maven build was removed when Harmonia had no Maven plugin; `0.2.0` now ships one). The Harmonia Gradle plugin, starter, API and annotation processor `0.2.0` come from Maven Central. |
+| Build | Gradle **and** Maven, both supported by Harmonia `0.2.0` (Gradle plugin `io.github.marccollin.harmonia`, Maven `harmonia-maven-plugin`). The starter, API, annotation processor and plugins come from Maven Central. |
 | Templates | Thymeleaf templates in `src/main/resources/templates` became Harmonia templates in `src/main/harmonia` (`views/` for pages, `components/` for reusable parts). |
 | Components | `page-layout`, `pagination`, `input-field`, `select-field`, `flash-alerts` (Java record in `system/` + HTML template). They replace the Thymeleaf layout and `fragments/*`. |
 | Typed views | Pages that read entity properties declare a record annotated with `@TemplateEntryPoint` (for example `VetListView`, `OwnerFormView`). It is only metadata used to generate accessors. |
@@ -31,7 +31,7 @@ See the presentation here:
 
 ## Run Petclinic locally
 
-Spring Petclinic is a [Spring Boot](https://spring.io/guides/gs/spring-boot) application built using [Gradle](https://spring.io/guides/gs/gradle/).
+Spring Petclinic is a [Spring Boot](https://spring.io/guides/gs/spring-boot) application built using [Maven](https://spring.io/guides/gs/maven/) or [Gradle](https://spring.io/guides/gs/gradle/). You can build a jar file and run it from the command line (it should work just as well with Java 17 or newer):
 Java 17 or later is required for the build, and the application can run with Java 17 or newer.
 
 You first need to clone the project locally:
@@ -43,7 +43,8 @@ cd spring-petclinic-harmonia
 Start the application on the command-line as follows:
 
 ```bash
-./gradlew bootRun
+./mvnw spring-boot:run   # Maven
+./gradlew bootRun        # Gradle
 ```
 
 You can then access the Petclinic at <http://localhost:8080/>.
@@ -58,7 +59,8 @@ See below for more details.
 There is no `Dockerfile` in this project. You can build a container image (if you have a docker daemon) using the Spring Boot build plugin:
 
 ```bash
-./gradlew bootBuildImage
+./mvnw spring-boot:build-image   # Maven
+./gradlew bootBuildImage         # Gradle
 ```
 
 ## Running the Container Image
@@ -113,7 +115,7 @@ At development time we recommend you use the test applications set up as `main()
 
 ## Compiling the CSS
 
-There is a `petclinic.css` in `src/main/resources/static/resources/css`. It was generated from the `petclinic.scss` source, combined with the [Bootstrap](https://getbootstrap.com/) library. If you make changes to the `scss`, or upgrade Bootstrap, you will need to re-compile the CSS resources yourself (for example with a Sass compiler). The Maven "css" profile of upstream was removed together with the Maven build.
+There is a `petclinic.css` in `src/main/resources/static/resources/css`. It was generated from the `petclinic.scss` source, combined with the [Bootstrap](https://getbootstrap.com/) library. If you make changes to the `scss`, or upgrade Bootstrap, you will need to re-compile the CSS resources with the Maven "css" profile: `./mvnw package -P css`.
 
 ## Working with Petclinic in your IDE
 

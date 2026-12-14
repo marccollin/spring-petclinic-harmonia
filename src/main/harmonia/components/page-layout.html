@@ -16,7 +16,8 @@
   <script src="/webjars/bootstrap/dist/js/bootstrap.bundle.min.js" defer></script>
 </head>
 
-<body hx-boost="true">
+<!-- htmx sends Accept: */*, which makes Spring Boot answer errors with JSON instead of the HTML error page -->
+<body hx-boost="true" hx-headers='{"Accept": "text/html"}'>
   <nav class="navbar navbar-expand-lg navbar-dark" role="navigation">
     <div class="container-fluid">
       <a class="navbar-brand" href="/"><span></span></a>

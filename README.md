@@ -10,7 +10,7 @@ are untouched.
 
 | Area | Change |
 |---|---|
-| Build | Gradle only (the Maven build was removed: Harmonia ships a Gradle plugin, not a Maven one). The Harmonia Gradle plugin, starter, API and annotation processor `0.1.1` come from Maven Central. |
+| Build | Gradle only (the Maven build was removed when Harmonia had no Maven plugin; `0.2.0` now ships one). The Harmonia Gradle plugin, starter, API and annotation processor `0.2.0` come from Maven Central. |
 | Templates | Thymeleaf templates in `src/main/resources/templates` became Harmonia templates in `src/main/harmonia` (`views/` for pages, `components/` for reusable parts). |
 | Components | `page-layout`, `pagination`, `input-field`, `select-field`, `flash-alerts` (Java record in `system/` + HTML template). They replace the Thymeleaf layout and `fragments/*`. |
 | Typed views | Pages that read entity properties declare a record annotated with `@TemplateEntryPoint` (for example `VetListView`, `OwnerFormView`). It is only metadata used to generate accessors. |

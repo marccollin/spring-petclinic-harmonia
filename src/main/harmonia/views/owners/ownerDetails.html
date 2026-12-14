@@ -4,22 +4,10 @@
   <comp:flash-alerts message="${message}" error="${error}"></comp:flash-alerts>
 
   <table class="table table-striped">
-    <tr>
-      <th>#{name}</th>
-      <td><b comp:text="${owner.firstName + ' ' + owner.lastName}"></b></td>
-    </tr>
-    <tr>
-      <th>#{address}</th>
-      <td comp:text="${owner.address}"></td>
-    </tr>
-    <tr>
-      <th>#{city}</th>
-      <td comp:text="${owner.city}"></td>
-    </tr>
-    <tr>
-      <th>#{telephone}</th>
-      <td comp:text="${owner.telephone}"></td>
-    </tr>
+    <comp:detail-row label="#{name}"><b comp:text="${owner.firstName + ' ' + owner.lastName}"></b></comp:detail-row>
+    <comp:detail-row label="#{address}"><span comp:text="${owner.address}"></span></comp:detail-row>
+    <comp:detail-row label="#{city}"><span comp:text="${owner.city}"></span></comp:detail-row>
+    <comp:detail-row label="#{telephone}"><span comp:text="${owner.telephone}"></span></comp:detail-row>
   </table>
 
   <a comp:attr-href="${'/owners/' + owner.id + '/edit'}" class="btn btn-primary">#{editOwner}</a>

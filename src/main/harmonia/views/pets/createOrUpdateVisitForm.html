@@ -5,22 +5,20 @@
   </h2>
 
   <b>#{pet}</b>
-  <table class="table table-striped">
-    <thead>
-      <tr>
-        <th>#{name}</th>
-        <th>#{birthDate}</th>
-        <th>#{type}</th>
-        <th>#{owner}</th>
-      </tr>
-    </thead>
+  <comp:data-table>
+    <comp:fill slot="head">
+      <th>#{name}</th>
+      <th>#{birthDate}</th>
+      <th>#{type}</th>
+      <th>#{owner}</th>
+    </comp:fill>
     <tr>
       <td comp:text="${pet.name}"></td>
       <td comp:text="${pet.birthDate}"></td>
       <td comp:text="${pet.type}"></td>
       <td comp:text="${owner.firstName + ' ' + owner.lastName}"></td>
     </tr>
-  </table>
+  </comp:data-table>
 
   <form class="form-horizontal" method="post">
     <div class="form-group has-feedback">
@@ -40,14 +38,14 @@
 
   <br />
   <b>#{previousVisits}</b>
-  <table class="table table-striped">
-    <tr>
+  <comp:data-table>
+    <comp:fill slot="head">
       <th>#{date}</th>
       <th>#{description}</th>
-    </tr>
+    </comp:fill>
     <tr comp:each="previous : ${pet.visits}" comp:if="${previous.id != null}">
       <td comp:text="${previous.date}"></td>
       <td comp:text="${previous.description}"></td>
     </tr>
-  </table>
+  </comp:data-table>
 </comp:page-layout>

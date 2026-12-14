@@ -1,6 +1,24 @@
-# Spring PetClinic Sample Application [![Build Status](https://github.com/spring-projects/spring-petclinic/actions/workflows/maven-build.yml/badge.svg)](https://github.com/spring-projects/spring-petclinic/actions/workflows/maven-build.yml)[![Build Status](https://github.com/spring-projects/spring-petclinic/actions/workflows/gradle-build.yml/badge.svg)](https://github.com/spring-projects/spring-petclinic/actions/workflows/gradle-build.yml)
+# Spring PetClinic with Harmonia [![Build Status](https://github.com/marccollin/spring-petclinic-harmonia/actions/workflows/gradle-build.yml/badge.svg)](https://github.com/marccollin/spring-petclinic-harmonia/actions/workflows/gradle-build.yml)
 
-[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/spring-projects/spring-petclinic) [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=7517918)
+This is a fork of [spring-projects/spring-petclinic](https://github.com/spring-projects/spring-petclinic)
+where **every page** has been migrated from Thymeleaf to [Harmonia](https://github.com/marccollin/harmonia),
+a component-based, server-side HTML template engine. The goal is to demonstrate Harmonia on a real
+application with as few changes as possible: controllers, entities, repositories and the database
+are untouched.
+
+## What changed compared to upstream
+
+| Area | Change |
+|---|---|
+| Build | Gradle only (the Maven build was removed: Harmonia ships a Gradle plugin, not a Maven one). The Harmonia Gradle plugin, starter, API and annotation processor `0.1.1` come from Maven Central. |
+| Templates | Thymeleaf templates in `src/main/resources/templates` became Harmonia templates in `src/main/harmonia` (`views/` for pages, `components/` for reusable parts). |
+| Components | `page-layout`, `pagination`, `input-field`, `select-field`, `flash-alerts` (Java record in `system/` + HTML template). They replace the Thymeleaf layout and `fragments/*`. |
+| Typed views | Pages that read entity properties declare a record annotated with `@TemplateEntryPoint` (for example `VetListView`, `OwnerFormView`). It is only metadata used to generate accessors. |
+| Form errors | `FormErrors` and `ViewDefaultsInterceptor` expose Bean Validation and `rejectValue` errors to the templates as `errors.has('field')`, `errors.of('field')`. Validation stays server-side, as before. |
+| SPA feel | [htmx](https://htmx.org) 2.0 (one static file, `static/resources/js/htmx.min.js`) with `hx-boost` on `<body>`: links and forms are sent with AJAX and only the page body is swapped, without reloading CSS and scripts. Pages still work without JavaScript. |
+
+Differences worth knowing: dates render in ISO format (`yyyy-MM-dd`), and the owners list pagination
+does not keep the `lastName` filter across pages (same as upstream).
 
 ## Understanding the Spring Petclinic application with a few diagrams
 
@@ -13,21 +31,16 @@ See the presentation here:
 
 ## Run Petclinic locally
 
-Spring Petclinic is a [Spring Boot](https://spring.io/guides/gs/spring-boot) application built using [Maven](https://spring.io/guides/gs/maven/) or [Gradle](https://spring.io/guides/gs/gradle/).
+Spring Petclinic is a [Spring Boot](https://spring.io/guides/gs/spring-boot) application built using [Gradle](https://spring.io/guides/gs/gradle/).
 Java 17 or later is required for the build, and the application can run with Java 17 or newer.
 
 You first need to clone the project locally:
 
 ```bash
-git clone https://github.com/spring-projects/spring-petclinic.git
-cd spring-petclinic
+git clone https://github.com/marccollin/spring-petclinic-harmonia.git
+cd spring-petclinic-harmonia
 ```
-If you are using Maven, you can start the application on the command-line as follows:
-
-```bash
-./mvnw spring-boot:run
-```
-With Gradle, the command is as follows:
+Start the application on the command-line as follows:
 
 ```bash
 ./gradlew bootRun
@@ -45,7 +58,7 @@ See below for more details.
 There is no `Dockerfile` in this project. You can build a container image (if you have a docker daemon) using the Spring Boot build plugin:
 
 ```bash
-./mvnw spring-boot:build-image
+./gradlew bootBuildImage
 ```
 
 ## Running the Container Image
@@ -57,7 +70,7 @@ docker run -p 8080:8080 docker.io/library/spring-petclinic:latest
 
 ## In case you find a bug/suggested improvement for Spring Petclinic
 
-Our issue tracker is available [here](https://github.com/spring-projects/spring-petclinic/issues).
+The upstream issue tracker is available [here](https://github.com/spring-projects/spring-petclinic/issues). For anything about the Harmonia migration, use the [issues of this fork](https://github.com/marccollin/spring-petclinic-harmonia/issues) or those of [Harmonia](https://github.com/marccollin/harmonia/issues).
 
 ## Database configuration
 
@@ -100,7 +113,7 @@ At development time we recommend you use the test applications set up as `main()
 
 ## Compiling the CSS
 
-There is a `petclinic.css` in `src/main/resources/static/resources/css`. It was generated from the `petclinic.scss` source, combined with the [Bootstrap](https://getbootstrap.com/) library. If you make changes to the `scss`, or upgrade Bootstrap, you will need to re-compile the CSS resources using the Maven profile "css", i.e. `./mvnw package -P css`. There is no build profile for Gradle to compile the CSS.
+There is a `petclinic.css` in `src/main/resources/static/resources/css`. It was generated from the `petclinic.scss` source, combined with the [Bootstrap](https://getbootstrap.com/) library. If you make changes to the `scss`, or upgrade Bootstrap, you will need to re-compile the CSS resources yourself (for example with a Sass compiler). The Maven "css" profile of upstream was removed together with the Maven build.
 
 ## Working with Petclinic in your IDE
 
@@ -111,8 +124,7 @@ The following items should be installed in your system:
 - Java 17 or newer (full JDK, not a JRE)
 - [Git command line tool](https://help.github.com/articles/set-up-git)
 - Your preferred IDE
-  - Eclipse with the m2e plugin. Note: when m2e is available, there is a m2 icon in `Help -> About` dialog. If m2e is
-  not there, follow the installation process [here](https://www.eclipse.org/m2e/)
+  - Eclipse with Buildship (Gradle support)
   - [Spring Tools Suite](https://spring.io/tools) (STS)
   - [IntelliJ IDEA](https://www.jetbrains.com/idea/)
   - [VS Code](https://code.visualstudio.com)
@@ -122,20 +134,16 @@ The following items should be installed in your system:
 1. On the command line run:
 
     ```bash
-    git clone https://github.com/spring-projects/spring-petclinic.git
+    git clone https://github.com/marccollin/spring-petclinic-harmonia.git
     ```
 
 1. Inside Eclipse or STS:
 
-    Open the project via `File -> Import -> Maven -> Existing Maven project`, then select the root directory of the cloned repo.
-
-    Then either build on the command line `./mvnw generate-resources` or use the Eclipse launcher (right-click on project and `Run As -> Maven install`) to generate the CSS. Run the application's main method by right-clicking on it and choosing `Run As -> Java Application`.
+    Open the project via `File -> Import -> Gradle -> Existing Gradle Project`, then select the root directory of the cloned repo. Run the application's main method by right-clicking on it and choosing `Run As -> Java Application`.
 
 1. Inside IntelliJ IDEA:
 
-    In the main menu, choose `File -> Open` and select the Petclinic [pom.xml](pom.xml). Click on the `Open` button.
-
-    - CSS files are generated from the Maven build. You can build them on the command line `./mvnw generate-resources` or right-click on the `spring-petclinic` project then `Maven -> Generates sources and Update Folders`.
+    In the main menu, choose `File -> Open` and select the Petclinic [build.gradle](build.gradle). Click on the `Open` button.
 
     - A run configuration named `PetClinicApplication` should have been created for you if you're using a recent Ultimate version. Otherwise, run the application by right-clicking on the `PetClinicApplication` main class and choosing `Run 'PetClinicApplication'`.
 
@@ -148,13 +156,13 @@ The following items should be installed in your system:
 |Spring Boot Configuration | Class or Java property files  |
 |--------------------------|---|
 |The Main Class | [PetClinicApplication](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java) |
-|Properties Files | [application.properties](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/resources) |
+|Properties Files | [application.properties](https://github.com/marccollin/spring-petclinic-harmonia/blob/harmonia-demo/src/main/resources) |
 |Caching | [CacheConfiguration](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/java/org/springframework/samples/petclinic/system/CacheConfiguration.java) |
 
 ## Interesting Spring Petclinic branches and forks
 
 The Spring Petclinic "main" branch in the [spring-projects](https://github.com/spring-projects/spring-petclinic)
-GitHub org is the "canonical" implementation based on Spring Boot and Thymeleaf. There are
+GitHub org is the "canonical" implementation based on Spring Boot and Thymeleaf, which this fork migrates to Harmonia. There are
 [quite a few forks](https://spring-petclinic.github.io/docs/forks.html) in the GitHub org
 [spring-petclinic](https://github.com/spring-petclinic). If you are interested in using a different technology stack to implement the Pet Clinic, please join the community there.
 

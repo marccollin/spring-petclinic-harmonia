@@ -1,7 +1,8 @@
 <comp:page-layout menu="vets">
   <h2>#{vets}</h2>
 
-  <comp:data-table id="vets">
+  <comp:paged-table id="vets" basePath="/vets.html?page=" currentPage="${currentPage}"
+    totalPages="${totalPages}" pages="${pages}">
     <comp:fill slot="head">
       <th>#{name}</th>
       <th>#{specialties}</th>
@@ -13,7 +14,5 @@
         <span comp:if="${vet.nrOfSpecialties == 0}">#{none}</span>
       </td>
     </tr>
-  </comp:data-table>
-  <comp:pagination basePath="/vets.html?page=" currentPage="${currentPage}" totalPages="${totalPages}"
-    pages="${pages}"></comp:pagination>
+  </comp:paged-table>
 </comp:page-layout>

@@ -1,7 +1,8 @@
 <comp:page-layout menu="owners">
   <h2>#{owners}</h2>
 
-  <comp:data-table id="owners">
+  <comp:paged-table id="owners" basePath="/owners?page=" currentPage="${currentPage}"
+    totalPages="${totalPages}" pages="${pages}">
     <comp:fill slot="head">
       <th style="width: 150px;">#{name}</th>
       <th style="width: 200px;">#{address}</th>
@@ -20,7 +21,5 @@
         <span comp:each="pet,state : ${owner.pets}" comp:text="${pet.name + (state.last ? '' : ', ')}"></span>
       </td>
     </tr>
-  </comp:data-table>
-  <comp:pagination basePath="/owners?page=" currentPage="${currentPage}" totalPages="${totalPages}"
-    pages="${pages}"></comp:pagination>
+  </comp:paged-table>
 </comp:page-layout>

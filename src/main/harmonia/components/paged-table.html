@@ -1,0 +1,12 @@
+<table comp:attr-id="${id}" class="table table-striped">
+  <thead>
+    <tr>
+      <comp:slot name="head"></comp:slot>
+    </tr>
+  </thead>
+  <tbody>
+    <comp:slot name="default"></comp:slot>
+  </tbody>
+</table>
+<comp:pagination basePath="${basePath}" currentPage="${currentPage}" totalPages="${totalPages}" pages="${pages}">
+</comp:pagination>

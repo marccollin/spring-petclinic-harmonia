@@ -22,7 +22,7 @@
     <!-- Important for reproducible builds. Update using e.g. ./mvnw versions:set -DnewVersion=... -->
     <project.build.outputTimestamp>2026-11-28T00:00:00Z</project.build.outputTimestamp>
 
-    <harmonia.version>0.2.0</harmonia.version>
+    <harmonia.version>0.3.0</harmonia.version>
     <harmonia.moduleId>org.springframework.samples:spring-petclinic</harmonia.moduleId>
 
     <!-- Web dependencies -->
